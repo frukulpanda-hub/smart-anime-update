@@ -3,87 +3,287 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Smart-Anime — aktualizacja</title>
+  <title>Otaku-VOD — aktualizacja</title>
   <style>
-    :root {
-      color-scheme: dark;
-    }
+    :root { color-scheme: dark; }
     * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
     body {
-      margin: 0;
       min-height: 100vh;
-      font-family: Arial, Helvetica, sans-serif;
-      background: #080B19;
-      color: #F6F6FF;
+      font-family: Georgia, "Times New Roman", serif;
+      color: #f7f1ff;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(255, 196, 92, .22), transparent 28%),
+        radial-gradient(circle at 18% 80%, rgba(255, 72, 168, .18), transparent 32%),
+        radial-gradient(circle at 84% 74%, rgba(72, 220, 255, .16), transparent 30%),
+        linear-gradient(180deg, #140814 0%, #090714 46%, #05040c 100%);
+      overflow-x: hidden;
+    }
+    .curtain {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: min(18vw, 180px);
+      background:
+        repeating-linear-gradient(90deg, #6d1024 0 18px, #8d1730 18px 28px, #4d0b18 28px 40px);
+      box-shadow: inset 0 0 40px rgba(0,0,0,.45);
+      z-index: 1;
+    }
+    .curtain.left { left: 0; border-right: 6px solid #d4a24a; }
+    .curtain.right { right: 0; border-left: 6px solid #d4a24a; }
+    .film {
+      position: fixed;
+      left: 0;
+      right: 0;
+      height: 28px;
+      background: #0a0a0a;
+      z-index: 2;
       display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 24px;
+      gap: 14px;
+      padding: 0 16px;
+      overflow: hidden;
     }
-    .card {
-      width: min(560px, 100%);
-      background: #14182C;
-      border: 1px solid #484C75;
-      border-radius: 22px;
-      padding: 28px 22px 26px;
+    .film.top { top: 0; }
+    .film.bottom { bottom: 0; }
+    .film span {
+      flex: 0 0 16px;
+      height: 12px;
+      border-radius: 2px;
+      background: #f3e6c4;
+      opacity: .85;
+    }
+    .stage {
+      position: relative;
+      z-index: 3;
+      width: min(920px, calc(100% - 28px));
+      margin: 48px auto 52px;
       text-align: center;
-      box-shadow: 0 18px 50px rgba(0,0,0,.35);
+    }
+    .eyebrow {
+      margin: 0 0 8px;
+      letter-spacing: .28em;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12px;
+      color: #ffd27a;
     }
     h1 {
-      margin: 0 0 8px;
-      font-size: 32px;
-      letter-spacing: .04em;
+      margin: 0;
+      font-family: Arial Black, Arial, sans-serif;
+      font-size: clamp(40px, 8vw, 78px);
+      letter-spacing: .06em;
+      line-height: .95;
+      text-shadow: 0 0 18px rgba(255, 96, 180, .45), 0 0 28px rgba(80, 220, 255, .28);
+    }
+    h1 em {
+      font-style: normal;
+      color: #7af0ff;
     }
     .lead {
-      margin: 0 0 18px;
-      color: #C0C5E2;
+      margin: 12px auto 18px;
+      max-width: 620px;
+      color: #e4d7f4;
       font-size: 18px;
       line-height: 1.45;
     }
+    .tv-wrap {
+      position: relative;
+      width: min(760px, 100%);
+      margin: 8px auto 22px;
+      padding: 18px 18px 28px;
+      border-radius: 28px;
+      background: linear-gradient(180deg, #2a2418, #121018 42%, #1a1424);
+      border: 3px solid #e0b15a;
+      box-shadow:
+        0 0 0 8px #2a1a10,
+        0 24px 60px rgba(0,0,0,.55),
+        0 0 40px rgba(255, 90, 170, .18);
+    }
+    .tv-screen {
+      position: relative;
+      overflow: hidden;
+      height: min(52vw, 400px);
+      min-height: 260px;
+      border-radius: 16px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.08), transparent 18%),
+        linear-gradient(90deg, #1a1030, #241848 50%, #102838);
+      border: 2px solid #7de7ff;
+    }
+    .scan {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(180deg, rgba(255,255,255,.05) 0 2px, transparent 2px 5px);
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+    .track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 28px;
+      height: 18px;
+      background: linear-gradient(90deg, transparent, rgba(255, 210, 120, .35), transparent);
+    }
+    .pack {
+      position: absolute;
+      left: 50%;
+      bottom: 22px;
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      transform: translateX(-50%);
+      animation: run-bob .42s ease-in-out infinite alternate;
+    }
+    .runner {
+      position: relative;
+      width: 188px;
+      height: 268px;
+    }
+    .runner svg { width: 100%; height: 100%; overflow: visible; }
+    .leg, .arm { transform-box: fill-box; transform-origin: top center; }
+    .runner .leg.front, .runner .arm.back { animation: stride .42s ease-in-out infinite alternate; }
+    .runner .leg.back, .runner .arm.front { animation: stride .42s ease-in-out infinite alternate-reverse; }
+    .speed {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(90deg, transparent 0 28px, rgba(255,255,255,.05) 28px 30px);
+      animation: speed 0.45s linear infinite;
+      pointer-events: none;
+    }
     .version {
-      margin: 0 0 22px;
-      color: #70EEFF;
+      margin: 0 0 16px;
+      color: #7af0ff;
+      font-family: Arial, Helvetica, sans-serif;
       font-size: 18px;
-      font-weight: bold;
+      font-weight: 700;
     }
     .download {
-      display: block;
-      width: 100%;
-      padding: 22px 16px;
-      border-radius: 16px;
-      background: #22C55E;
-      color: #052E16;
-      font-size: 28px;
-      font-weight: 800;
+      display: inline-block;
+      min-width: min(420px, 100%);
+      padding: 20px 28px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #4dff86, #16c454);
+      color: #052e16;
+      font-family: Arial Black, Arial, sans-serif;
+      font-size: clamp(26px, 5vw, 34px);
+      letter-spacing: .08em;
       text-decoration: none;
-      letter-spacing: .03em;
+      box-shadow: 0 0 0 4px rgba(255,255,255,.12), 0 12px 30px rgba(22, 196, 84, .35);
     }
-    .download:active { transform: scale(.99); }
+    .download:active { transform: scale(.985); }
     ol {
+      width: min(560px, 100%);
+      margin: 22px auto 0;
+      padding: 16px 16px 16px 38px;
       text-align: left;
-      margin: 24px 0 0;
-      padding-left: 22px;
-      color: #C0C5E2;
-      font-size: 16px;
+      color: #efe6ff;
+      background: rgba(10, 8, 20, .55);
+      border: 1px solid rgba(224, 177, 90, .35);
+      border-radius: 16px;
+      font-family: Arial, Helvetica, sans-serif;
       line-height: 1.55;
     }
     .note {
-      margin: 18px 0 0;
-      color: #FFC857;
+      margin: 16px auto 0;
+      max-width: 560px;
+      color: #ffd27a;
+      font-family: Arial, Helvetica, sans-serif;
       font-size: 15px;
       line-height: 1.45;
+      padding: 0 8px;
+    }
+    @keyframes run-bob {
+      from { transform: translateX(-50%) translateY(0); }
+      to { transform: translateX(-50%) translateY(-8px); }
+    }
+    @keyframes stride {
+      from { transform: rotate(-22deg); }
+      to { transform: rotate(24deg); }
+    }
+    @keyframes speed {
+      from { transform: translateX(0); }
+      to { transform: translateX(-30px); }
+    }
+    @media (max-width: 720px) {
+      .curtain { width: 28px; }
+      .stage { margin-top: 42px; }
+      .runner { width: 128px; height: 184px; }
+      .tv-screen { min-height: 230px; }
     }
   </style>
 </head>
 <body>
-  <main class="card">
-    <h1>SMART-ANIME</h1>
+  <div class="curtain left"></div>
+  <div class="curtain right"></div>
+  <div class="film top"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="film bottom"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+  <main class="stage">
+    <p class="eyebrow">ANIME · KINO · VOD</p>
+    <h1>OTAKU-<em>VOD</em></h1>
     <p class="lead">Pobierz najnowszą wersję aplikacji i zainstaluj ją jako aktualizację.</p>
-    <p class="version" id="version">Aktualna wersja: 1.1.3 (5)</p>
+
+    <div class="tv-wrap" aria-hidden="true">
+      <div class="tv-screen">
+        <div class="speed"></div>
+        <div class="track"></div>
+        <div class="pack">
+        <div class="runner assassin">
+          <svg viewBox="0 0 160 230">
+            <defs>
+              <linearGradient id="coat" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#3a4154"/>
+                <stop offset="1" stop-color="#141820"/>
+              </linearGradient>
+              <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#f0c7a4"/>
+                <stop offset="1" stop-color="#c88962"/>
+              </linearGradient>
+            </defs>
+            <g class="arm back"><rect x="34" y="86" width="16" height="52" rx="8" fill="#2a3142"/></g>
+            <g class="leg back"><rect x="58" y="150" width="18" height="58" rx="8" fill="#1a1e28"/><rect x="54" y="200" width="28" height="12" rx="4" fill="#0d0f14"/></g>
+            <path d="M48 78c8-8 56-8 66 4 8 28 10 62-2 78H46c-10-18-8-54 2-82z" fill="url(#coat)"/>
+            <path d="M62 86h40l-6 70H68z" fill="#0f1218" opacity=".55"/>
+            <circle cx="80" cy="52" r="26" fill="url(#skin)"/>
+            <path d="M56 46c6-22 42-24 50 2-8-6-16-8-26-8-10 0-18 2-24 6z" fill="#1b1d24"/>
+            <path d="M62 40c10-8 28-8 36 2" fill="none" stroke="#2a2e38" stroke-width="7" stroke-linecap="round"/>
+            <ellipse cx="71" cy="54" rx="3.2" ry="4" fill="#2a211c"/>
+            <ellipse cx="90" cy="54" rx="3.2" ry="4" fill="#2a211c"/>
+            <path d="M74 66c4 3 10 3 14 0" fill="none" stroke="#8a5340" stroke-width="2"/>
+            <path d="M58 48c-8 10-8 22-2 30" fill="none" stroke="#1b1d24" stroke-width="8" stroke-linecap="round"/>
+            <g class="arm front"><rect x="108" y="88" width="16" height="54" rx="8" fill="#31384a"/></g>
+            <g class="leg front"><rect x="84" y="150" width="18" height="58" rx="8" fill="#222733"/><rect x="80" y="200" width="28" height="12" rx="4" fill="#0d0f14"/></g>
+          </svg>
+        </div>
+        <div class="runner hero">
+          <svg viewBox="0 0 160 230">
+            <path d="M80 8 L62 34 L74 28 L52 52 L72 44 L80 22 L90 46 L112 54 L92 30 L104 36 Z" fill="#1a1228"/>
+            <path d="M78 10 L70 30 L80 24 L86 40 L96 28 Z" fill="#ffcf4a"/>
+            <circle cx="80" cy="58" r="24" fill="#ffd7b0"/>
+            <ellipse cx="71" cy="58" rx="4" ry="5" fill="#1a1228"/>
+            <ellipse cx="90" cy="58" rx="4" ry="5" fill="#1a1228"/>
+            <circle cx="72" cy="56" r="1.4" fill="#fff"/>
+            <circle cx="91" cy="56" r="1.4" fill="#fff"/>
+            <path d="M72 70c6 6 14 6 20 0" fill="none" stroke="#d36b4a" stroke-width="2.4" stroke-linecap="round"/>
+            <g class="arm back"><rect x="36" y="92" width="18" height="50" rx="8" fill="#f0a15a"/><rect x="34" y="132" width="22" height="12" rx="4" fill="#2f6dff"/></g>
+            <path d="M50 86h60l8 70H42z" fill="#ff8a2a"/>
+            <path d="M58 96h44v18H58z" fill="#ffb14a"/>
+            <rect x="74" y="86" width="12" height="70" fill="#2f6dff"/>
+            <g class="leg back"><rect x="56" y="154" width="20" height="54" rx="8" fill="#2a4ea8"/><rect x="52" y="200" width="30" height="12" rx="4" fill="#f4f0ff"/></g>
+            <g class="arm front"><rect x="106" y="94" width="18" height="50" rx="8" fill="#f0a15a"/><rect x="104" y="134" width="22" height="12" rx="4" fill="#2f6dff"/></g>
+            <g class="leg front"><rect x="86" y="154" width="20" height="54" rx="8" fill="#355fbe"/><rect x="82" y="200" width="30" height="12" rx="4" fill="#f4f0ff"/></g>
+          </svg>
+        </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="version" id="version">Aktualna wersja: 1.2.0 (6)</p>
     <a class="download" id="download" href="https://github.com/frukulpanda-hub/smart-anime-update/releases/latest/download/Smart-Anime.apk">POBIERZ</a>
     <ol>
       <li>Kliknij wielki zielony przycisk <b>POBIERZ</b>.</li>
-      <li>Otwórz pobrany plik <b>Smart-Anime.apk</b>.</li>
+      <li>Otwórz pobrany plik aplikacji.</li>
       <li>W instalatorze kliknij <b>Aktualizuj</b>.</li>
     </ol>
     <p class="note">Nie odinstalowuj starej aplikacji. Aktualizacja zostawia logowanie w serwisach.</p>
