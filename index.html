@@ -98,6 +98,8 @@
           "Aktualna wersja: " + name + (code ? " (" + code + ")" : "");
         if (data.apkUrl) {
           document.getElementById("download").href = data.apkUrl;
+        } else {
+          document.getElementById("download").href = "Smart-Anime.apk";
         }
       })
       .catch(function () {
