@@ -80,7 +80,7 @@
     <h1>SMART-ANIME</h1>
     <p class="lead">Pobierz najnowszą wersję aplikacji i zainstaluj ją jako aktualizację.</p>
     <p class="version" id="version">Aktualna wersja: sprawdzanie…</p>
-    <a class="download" id="download" href="Smart-Anime.apk" download="Smart-Anime.apk">POBIERZ</a>
+    <a class="download" id="download" href="https://github.com/frukulpanda-hub/smart-anime-update/releases/latest/download/Smart-Anime.apk">POBIERZ</a>
     <ol>
       <li>Kliknij wielki zielony przycisk <b>POBIERZ</b>.</li>
       <li>Otwórz pobrany plik <b>Smart-Anime.apk</b>.</li>
@@ -89,7 +89,7 @@
     <p class="note">Nie odinstalowuj starej aplikacji. Aktualizacja zostawia logowanie w serwisach.</p>
   </main>
   <script>
-    fetch("update.json?t=" + Date.now(), { cache: "no-store" })
+    fetch("https://raw.githubusercontent.com/frukulpanda-hub/smart-anime-update/main/update.json?t=" + Date.now(), { cache: "no-store" })
       .then(function (res) { return res.json(); })
       .then(function (data) {
         var name = data.versionName || "";

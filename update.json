@@ -1,7 +1,7 @@
 {
-    "versionCode":  3,
-    "versionName":  "1.1.1",
-    "pageUrl":  "https://raw.githack.com/frukulpanda-hub/smart-anime-update/main/index.html",
-    "apkUrl":  "https://raw.githack.com/frukulpanda-hub/smart-anime-update/main/Smart-Anime.apk",
+    "versionCode":  4,
+    "versionName":  "1.1.2",
+    "pageUrl":  "https://htmlpreview.github.io/?https://github.com/frukulpanda-hub/smart-anime-update/blob/main/index.html",
+    "apkUrl":  "https://github.com/frukulpanda-hub/smart-anime-update/releases/latest/download/Smart-Anime.apk",
     "notes":  "Najnowsza wersja Smart-Anime."
 }
