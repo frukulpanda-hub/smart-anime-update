@@ -1,7 +1,7 @@
 {
-    "versionCode":  17,
-    "versionName":  "1.2.11",
-    "pageUrl":  "https://htmlpreview.github.io/?https://github.com/frukulpanda-hub/smart-anime-update/blob/dd5d5bc2bb9ac892bcea102d74e10ff23df857ce/index.html",
-    "apkUrl":  "https://raw.githubusercontent.com/frukulpanda-hub/smart-anime-update/565faffca71beea8910aa8931757bf0642cb6020/Smart-Anime.apk",
-    "notes":  "Najnowsza wersja Otaku-VOD."
+  "versionCode": 18,
+  "versionName": "2.0.0",
+  "pageUrl": "https://htmlpreview.github.io/?https://github.com/frukulpanda-hub/smart-anime-update/blob/main/index.html",
+  "apkUrl": "https://raw.githubusercontent.com/frukulpanda-hub/smart-anime-update/main/Smart-Anime.apk?v=18",
+  "notes": "Otaku-VOD 2.0.0 - wspolny katalog i sterowanie przez IP."
 }
